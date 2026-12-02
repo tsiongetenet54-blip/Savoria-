@@ -30,7 +30,6 @@
       line-height: 1.6;
     }
 
-    /* NAVIGATION */
     header {
       position: sticky;
       top: 0;
@@ -99,7 +98,6 @@
       color: var(--cocoa);
     }
 
-    /* HERO */
     .hero {
       min-height: 650px;
       display: grid;
@@ -214,7 +212,6 @@
       bottom: 75px;
     }
 
-    /* SEARCH */
     .search-section {
       background: var(--cocoa);
       color: var(--cream);
@@ -265,7 +262,6 @@
       font-weight: bold;
     }
 
-    /* SECTIONS */
     section.content {
       max-width: 1200px;
       margin: auto;
@@ -292,7 +288,6 @@
       font-size: 17px;
     }
 
-    /* FEATURE CARDS */
     .features {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -322,7 +317,6 @@
       margin-bottom: 10px;
     }
 
-    /* RECIPES */
     .recipes {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -358,7 +352,6 @@
       margin-bottom: 10px;
     }
 
-    /* CULTURE */
     .culture {
       background: var(--sage);
       color: white;
@@ -380,7 +373,6 @@
       border-radius: 20px;
     }
 
-    /* CTA */
     .cta {
       text-align: center;
       padding: 100px 25px;
@@ -397,7 +389,6 @@
       margin: auto auto 25px;
     }
 
-    /* FOOTER */
     footer {
       background: var(--cocoa);
       color: var(--cream);
@@ -434,7 +425,6 @@
       opacity: 0.7;
     }
 
-    /* RESPONSIVE */
     @media (max-width: 900px) {
       .hero,
       .culture {
@@ -617,6 +607,7 @@
 
     <div class="section-heading">
       <small>EXPLORE</small>
+
       <h2>Recipes with a story.</h2>
 
       <p>
@@ -629,9 +620,12 @@
 
       <article class="recipe-card">
         <div class="recipe-image">🍛</div>
+
         <div class="recipe-info">
           <span class="tag">Ethiopia</span>
+
           <h3>Doro Wat</h3>
+
           <p>
             A celebrated Ethiopian dish built around rich spices,
             berbere and slow-cooked chicken.
@@ -641,9 +635,12 @@
 
       <article class="recipe-card">
         <div class="recipe-image">🍝</div>
+
         <div class="recipe-info">
           <span class="tag">Italy</span>
+
           <h3>Classic Pasta</h3>
+
           <p>
             Discover the traditions, ingredients and regional stories
             behind Italian pasta.
@@ -653,9 +650,12 @@
 
       <article class="recipe-card">
         <div class="recipe-image">🍰</div>
+
         <div class="recipe-info">
           <span class="tag">Desserts</span>
+
           <h3>Sweet Discoveries</h3>
+
           <p>
             Explore desserts from around the world and learn the stories
             behind their traditions.
@@ -673,21 +673,27 @@
 
       <div>
         <small>FOOD • CULTURE • HISTORY</small>
-        <h2>There’s a whole world on your table.</h2>
+
+        <h2>There's a whole world on your table.</h2>
       </div>
 
       <div class="culture-box">
+
         <h3>Why does this dish exist?</h3>
+
         <p>
           Savoria doesn't just tell you how to cook.
           It helps you understand where food comes from, how people
           enjoy it, and why it became part of their culture.
         </p>
+
         <br>
+
         <p>
-          🌎 Ethiopia → Italy → Asia → Europe → the Americas → Oceania →
-          and beyond.
+          🌎 Ethiopia → Italy → Asia → Europe → the Americas → Oceania
+          → and beyond.
         </p>
+
       </div>
 
     </div>
@@ -703,7 +709,9 @@
       and make your kitchen a place where the world meets.
     </p>
 
-    <a href="#" class="btn btn-primary">Join the Savoria Community</a>
+    <a href="#" class="btn btn-primary">
+      Join the Savoria Community
+    </a>
 
   </section>
 
@@ -714,6 +722,7 @@
   <div class="footer-inner">
 
     <div>
+
       <div class="logo">
         <span class="logo-mark">S</span>
         Savoria
@@ -722,27 +731,37 @@
       <p style="margin-top:15px;">
         A world of flavour, close to home.
       </p>
+
     </div>
 
     <div>
+
       <h3>Explore</h3>
+
       <a href="#recipes">Recipes</a>
       <a href="#culture">Food Culture</a>
       <a href="#offers">What We Offer</a>
+
     </div>
 
     <div>
+
       <h3>Discover</h3>
+
       <a href="#">Kitchen Notes</a>
       <a href="#">Community</a>
       <a href="#">Help</a>
+
     </div>
 
     <div>
+
       <h3>About</h3>
+
       <a href="#story">Our Story</a>
       <a href="#">Contact</a>
       <a href="#">Privacy & FAQ</a>
+
     </div>
 
   </div>
@@ -778,11 +797,15 @@
     };
 
     if (suggestions[input]) {
+
       result.textContent = suggestions[input];
+
     } else {
+
       result.textContent =
-        "Savoria is searching for delicious possibilities with " +
-        input + " 🌍🍽️";
+        "Savoria is searching for delicious possibilities with "
+        + input + " 🌍🍽️";
+
     }
   }
 </script>
