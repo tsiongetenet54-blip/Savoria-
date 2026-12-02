@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Savoria — A World of Flavour, Close to Home</title>
+
+  <style>
+    :root {
+      --sage: #6B8E6E;
+      --cream: #FFF8ED;
+      --cocoa: #3B2922;
+      --terracotta: #C96F4A;
+      --gold: #D6A756;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--cream);
+      color: var(--cocoa);
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 248, 237, 0.96);
+      border-bottom: 1px solid rgba(59, 41, 34, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      font-weight: bold;
+      color: var(--cocoa);
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 43px;
+      height: 43px;
+      border: 2px solid var(--sage);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--sage);
+      font-size: 25px;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--cocoa);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .language {
+      border: 1px solid var(--sage);
+      padding: 7px 12px;
+      border-radius: 20px;
+      background: transparent;
+      color: var(--cocoa);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 45px;
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 25px;
+    }
+
+    .eyebrow {
+      color: var(--terracotta);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(50px, 7vw, 88px);
+      line-height: 0.95;
+      margin: 18px 0;
+      color: var(--cocoa);
+    }
+
+    .hero h1 span {
+      color: var(--sage);
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 19px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 23px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: white;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--cocoa);
+      color: var(--cocoa);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-art {
+      min-height: 470px;
+      border-radius: 45% 45% 18px 18px;
+      background:
+        radial-gradient(circle at 30% 25%, #fff 0 5%, transparent 6%),
+        radial-gradient(circle at 70% 35%, #fff 0 4%, transparent 5%),
+        linear-gradient(145deg, #d6a756, #c96f4a 48%, #6b8e6e);
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding: 35px;
+      box-shadow: 0 25px 60px rgba(59,41,34,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plate {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 10px solid rgba(255,255,255,0.7);
+      box-shadow: 0 15px 30px rgba(59,41,34,0.25);
+      display: grid;
+      place-items: center;
+      font-size: 100px;
+    }
+
+    .floating-note {
+      position: absolute;
+      background: var(--cream);
+      padding: 13px 18px;
+      border-radius: 15px;
+      box-shadow: 0 12px 30px rgba(59,41,34,0.18);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .note-one {
+      top: 35px;
+      left: 25px;
+    }
+
+    .note-two {
+      right: 20px;
+      bottom: 75px;
+    }
+
+    /* SEARCH */
+    .search-section {
+      background: var(--cocoa);
+      color: var(--cream);
+      padding: 75px 25px;
+      text-align: center;
+    }
+
+    .search-section h2 {
+      font-size: 45px;
+      margin-bottom: 12px;
+    }
+
+    .search-section p {
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      max-width: 700px;
+      margin: auto;
+      display: flex;
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      padding: 5px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 15px 20px;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      border: 0;
+      border-radius: 35px;
+      padding: 0 25px;
+      background: var(--terracotta);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #searchResult {
+      margin-top: 20px;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* SECTIONS */
+    section.content {
+      max-width: 1200px;
+      margin: auto;
+      padding: 85px 25px;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .section-heading small {
+      color: var(--terracotta);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: 45px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      font-size: 17px;
+    }
+
+    /* FEATURE CARDS */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      min-height: 220px;
+      border: 1px solid rgba(59,41,34,0.08);
+      transition: 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 35px rgba(59,41,34,0.12);
+    }
+
+    .feature-icon {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+    }
+
+    /* RECIPES */
+    .recipes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .recipe-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      border: 1px solid rgba(59,41,34,0.08);
+    }
+
+    .recipe-image {
+      height: 220px;
+      display: grid;
+      place-items: center;
+      font-size: 75px;
+      background: linear-gradient(135deg, #d6a756, #fff8ed);
+    }
+
+    .recipe-info {
+      padding: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eef3ed;
+      color: var(--sage);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* CULTURE */
+    .culture {
+      background: var(--sage);
+      color: white;
+      border-radius: 35px;
+      padding: 55px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .culture h2 {
+      font-size: 45px;
+    }
+
+    .culture-box {
+      background: rgba(255,255,255,0.14);
+      padding: 25px;
+      border-radius: 20px;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 100px 25px;
+      background: #f0dfc6;
+    }
+
+    .cta h2 {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: auto auto 25px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--cocoa);
+      color: var(--cream);
+      padding: 55px 25px 25px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 35px;
+    }
+
+    footer h3 {
+      margin-bottom: 15px;
+      color: var(--gold);
+    }
+
+    footer a {
+      display: block;
+      color: var(--cream);
+      text-decoration: none;
+      margin: 7px 0;
+      opacity: 0.85;
+    }
+
+    .copyright {
+      max-width: 1200px;
+      margin: 35px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero,
+      .culture {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .recipes {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .culture {
+        padding: 30px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo">
+      <span class="logo-mark">S</span>
+      Savoria
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#offers">What We Offer</a></li>
+      <li><a href="#recipes">Recipes</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+
+    <select class="language" aria-label="Language">
+      <option>EN</option>
+      <option>አማ</option>
+      <option>FR</option>
+      <option>IT</option>
+    </select>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+
+    <div>
+      <div class="eyebrow">Discover • Cook • Connect</div>
+
+      <h1>
+        A world of
+        <span>flavour</span>,
+        close to home.
+      </h1>
+
+      <p>
+        Savoria brings the world's food cultures to your kitchen.
+        Discover recipes, explore ingredients, learn the stories behind
+        every dish, and turn what you already have into something delicious.
+      </p>
+
+      <div class="buttons">
+        <a href="#recipes" class="btn btn-primary">Explore Recipes</a>
+        <a href="#search" class="btn btn-secondary">What's in my kitchen?</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="floating-note note-one">🌍 Taste the world</div>
+      <div class="plate">🍲</div>
+      <div class="floating-note note-two">✨ Made with what you have</div>
+    </div>
+
+  </section>
+
+  <section class="search-section" id="search">
+
+    <h2>What's in your kitchen?</h2>
+
+    <p>
+      Tell Savoria what ingredients you have and start discovering.
+    </p>
+
+    <div class="search-box">
+      <input
+        id="ingredientInput"
+        type="text"
+        placeholder="Try: injera, tomato, onion..."
+      >
+
+      <button onclick="findFood()">Find</button>
+    </div>
+
+    <div id="searchResult"></div>
+
+  </section>
+
+  <section class="content" id="story">
+
+    <div class="section-heading">
+      <small>THE SAVORIA IDEA</small>
+
+      <h2>Food is more than a recipe.</h2>
+
+      <p>
+        Every dish carries ingredients, memories, traditions, people and
+        stories. Savoria brings those pieces together so food becomes a
+        journey of discovery.
+      </p>
+    </div>
+
+    <div class="features" id="offers">
+
+      <article class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3>World Flavours</h3>
+        <p>
+          Explore foods from countries and cultures across every continent.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🥕</div>
+        <h3>Ingredient Finder</h3>
+        <p>
+          Have ingredients but no idea what to cook? Start with what is already
+          in your kitchen.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Food Stories</h3>
+        <p>
+          Discover the history, origins, traditions and fun facts behind dishes.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🥗</div>
+        <h3>Nutrition</h3>
+        <p>
+          Learn about calories, nutrients and dietary information while
+          discovering new meals.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <section class="content" id="recipes">
+
+    <div class="section-heading">
+      <small>EXPLORE</small>
+      <h2>Recipes with a story.</h2>
+
+      <p>
+        From traditional dishes to creative discoveries, every recipe has
+        something to teach you.
+      </p>
+    </div>
+
+    <div class="recipes">
+
+      <article class="recipe-card">
+        <div class="recipe-image">🍛</div>
+        <div class="recipe-info">
+          <span class="tag">Ethiopia</span>
+          <h3>Doro Wat</h3>
+          <p>
+            A celebrated Ethiopian dish built around rich spices,
+            berbere and slow-cooked chicken.
+          </p>
+        </div>
+      </article>
+
+      <article class="recipe-card">
+        <div class="recipe-image">🍝</div>
+        <div class="recipe-info">
+          <span class="tag">Italy</span>
+          <h3>Classic Pasta</h3>
+          <p>
+            Discover the traditions, ingredients and regional stories
+            behind Italian pasta.
+          </p>
+        </div>
+      </article>
+
+      <article class="recipe-card">
+        <div class="recipe-image">🍰</div>
+        <div class="recipe-info">
+          <span class="tag">Desserts</span>
+          <h3>Sweet Discoveries</h3>
+          <p>
+            Explore desserts from around the world and learn the stories
+            behind their traditions.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <section class="content" id="culture">
+
+    <div class="culture">
+
+      <div>
+        <small>FOOD • CULTURE • HISTORY</small>
+        <h2>There’s a whole world on your table.</h2>
+      </div>
+
+      <div class="culture-box">
+        <h3>Why does this dish exist?</h3>
+        <p>
+          Savoria doesn't just tell you how to cook.
+          It helps you understand where food comes from, how people
+          enjoy it, and why it became part of their culture.
+        </p>
+        <br>
+        <p>
+          🌎 Ethiopia → Italy → Asia → Europe → the Americas → Oceania →
+          and beyond.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta" id="community">
+
+    <h2>Cook. Discover. Share.</h2>
+
+    <p>
+      Find inspiration, share your food journey, discover new cultures,
+      and make your kitchen a place where the world meets.
+    </p>
+
+    <a href="#" class="btn btn-primary">Join the Savoria Community</a>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <div class="footer-inner">
+
+    <div>
+      <div class="logo">
+        <span class="logo-mark">S</span>
+        Savoria
+      </div>
+
+      <p style="margin-top:15px;">
+        A world of flavour, close to home.
+      </p>
+    </div>
+
+    <div>
+      <h3>Explore</h3>
+      <a href="#recipes">Recipes</a>
+      <a href="#culture">Food Culture</a>
+      <a href="#offers">What We Offer</a>
+    </div>
+
+    <div>
+      <h3>Discover</h3>
+      <a href="#">Kitchen Notes</a>
+      <a href="#">Community</a>
+      <a href="#">Help</a>
+    </div>
+
+    <div>
+      <h3>About</h3>
+      <a href="#story">Our Story</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy & FAQ</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 Savoria. Made for food lovers everywhere.
+  </div>
+
+</footer>
+
+<script>
+  function findFood() {
+
+    const input = document
+      .getElementById("ingredientInput")
+      .value
+      .trim()
+      .toLowerCase();
+
+    const result = document.getElementById("searchResult");
+
+    if (!input) {
+      result.textContent = "Tell us an ingredient first 🌿";
+      return;
+    }
+
+    const suggestions = {
+      injera: "Try Doro Wat, Shiro Wat, Tibs or Misir Wat.",
+      tomato: "Try pasta, shakshuka, salsa or tomato stew.",
+      onion: "Try soups, stews, sauces or caramelized onion dishes.",
+      potato: "Try roasted potatoes, curries, soups or potato cakes.",
+      rice: "Try fried rice, biryani, pilaf or rice bowls."
+    };
+
+    if (suggestions[input]) {
+      result.textContent = suggestions[input];
+    } else {
+      result.textContent =
+        "Savoria is searching for delicious possibilities with " +
+        input + " 🌍🍽️";
+    }
+  }
+</script>
+
+</body>
+</html>
